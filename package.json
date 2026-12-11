@@ -1,0 +1,54 @@
+{
+  "name": "codex-account-deck",
+  "displayName": "Codex Accounts",
+  "description": "Chuyển nhanh 5 tài khoản ChatGPT cho Codex và theo dõi quota trong VS Code.",
+  "version": "0.1.1",
+  "publisher": "local-tools",
+  "license": "MIT",
+  "engines": { "vscode": "^1.100.0" },
+  "categories": ["Other"],
+  "extensionKind": ["ui"],
+  "main": "./dist/src/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false, "description": "Extension quản lý phiên đăng nhập Codex trên máy của bạn." },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      { "command": "codexAccounts.open", "title": "Mở tài khoản và quota", "category": "Codex Accounts" },
+      { "command": "codexAccounts.add", "title": "Thêm tài khoản", "category": "Codex Accounts", "icon": "$(add)" },
+      { "command": "codexAccounts.capture", "title": "Lưu tài khoản Codex hiện tại", "category": "Codex Accounts" },
+      { "command": "codexAccounts.switch", "title": "Chuyển tài khoản", "category": "Codex Accounts" },
+      { "command": "codexAccounts.refresh", "title": "Cập nhật usage và quota", "category": "Codex Accounts", "icon": "$(refresh)" },
+      { "command": "codexAccounts.restore", "title": "Khôi phục phiên trước lần chuyển gần nhất", "category": "Codex Accounts" },
+      { "command": "codexAccounts.reload", "title": "Tải lại VS Code để áp dụng tài khoản", "category": "Codex Accounts" }
+    ],
+    "viewsContainers": { "activitybar": [{ "id": "codexAccounts", "title": "Codex Accounts", "icon": "media/accounts.svg" }] },
+    "views": { "codexAccounts": [{ "id": "codexAccounts.dashboard", "name": "Tài khoản & Quota", "type": "webview" }] },
+    "menus": { "view/title": [
+      { "command": "codexAccounts.add", "when": "view == codexAccounts.dashboard", "group": "navigation" },
+      { "command": "codexAccounts.refresh", "when": "view == codexAccounts.dashboard", "group": "navigation" }
+    ] },
+    "configuration": {
+      "title": "Codex Accounts",
+      "properties": {
+        "codexAccounts.pollIntervalSeconds": { "type": "integer", "default": 30, "minimum": 15, "maximum": 3600, "description": "Chu kỳ lấy quota từ máy chủ (giây)." },
+        "codexAccounts.autoRefresh": { "type": "boolean", "default": true, "description": "Tự cập nhật usage và quota của các tài khoản đã lưu." },
+        "codexAccounts.reloadAfterSwitch": { "type": "boolean", "default": true, "description": "Tải lại cửa sổ VS Code sau khi chọn tài khoản để Codex nhận phiên mới." },
+        "codexAccounts.codexExecutable": { "type": "string", "default": "", "scope": "machine", "restricted": true, "description": "Đường dẫn tuyệt đối tới codex.exe hoặc binary codex. Để trống để dùng binary của extension Codex chính thức." },
+        "codexAccounts.codexHome": { "type": "string", "default": "", "scope": "machine", "restricted": true, "description": "CODEX_HOME của Codex cần chuyển. Mặc định dùng biến môi trường CODEX_HOME hoặc ~/.codex. Cần dùng kho credentials dạng file." }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "test": "npm run compile && node --test dist/test/*.test.js",
+    "test:protocol": "npm run compile && node scripts/probe-codex.cjs",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --allow-missing-repository --out codex-account-deck-0.1.1.vsix"
+  },
+  "dependencies": { "@iarna/toml": "^2.2.5" },
+  "devDependencies": { "@types/node": "^22.0.0", "@types/vscode": "^1.100.0", "@vscode/vsce": "^3.0.0", "typescript": "^5.8.0" }
+}

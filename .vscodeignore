@@ -1,0 +1,16 @@
+.vscode/**
+.github/**
+.gitignore
+.tmp/**
+src/**
+test/**
+scripts/**
+dist/test/**
+**/*.map
+tsconfig.json
+package-lock.json
+*.vsix
+*.log
+node_modules/typescript/**
+node_modules/@types/**
+node_modules/@vscode/**
