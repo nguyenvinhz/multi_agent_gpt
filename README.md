@@ -5,7 +5,7 @@ Extension VS Code để lưu tối đa **5 tài khoản ChatGPT**, chuyển nhan
 ## Cài và dùng
 
 1. Cài extension **Codex** chính thức của OpenAI trong VS Code.
-2. Mở Command Palette → **Extensions: Install from VSIX…** → chọn `codex-account-deck-0.1.1.vsix` trong thư mục dự án.
+2. Mở Command Palette → **Extensions: Install from VSIX…** → chọn `codex-account-deck-0.1.2.vsix` trong thư mục dự án.
 3. Mở biểu tượng **Codex Accounts** trên thanh bên.
 4. Bấm **Lưu tài khoản Codex hiện tại**, hoặc **Thêm tài khoản** để đăng nhập một tài khoản khác. Lặp lại đến tối đa 5 tài khoản.
 5. Bấm **Dùng & tải lại** ở tài khoản cần dùng. Extension cập nhật phiên Codex và tải lại cửa sổ VS Code.
@@ -22,7 +22,6 @@ Nếu trình duyệt đang đăng nhập sẵn một tài khoản, hãy chọn �
 
 - Tự lấy số liệu mỗi **30 giây**, chỉnh được từ 15 đến 3.600 giây; có nút cập nhật thủ công.
 - Hiển thị các nhóm quota mà máy chủ trả về: phần trăm **đã dùng**, thời lượng chu kỳ, thời điểm reset, credits nếu có.
-- Đọc tổng token và mức token/ngày cao nhất qua `account/usage/read` nếu bản Codex và máy chủ hỗ trợ.
 - Giữ thời điểm cập nhật và gắn nhãn **Dữ liệu cũ** khi mất kết nối hoặc phiên không hợp lệ. Dữ liệu chưa có không được hiển thị thành 0%.
 - Đây là cập nhật gần thời gian thực bằng polling, phụ thuộc độ trễ dữ liệu của OpenAI. Không phải toàn bộ hạn mức chat trên chatgpt.com, và không phải bảng chi phí OpenAI API.
 

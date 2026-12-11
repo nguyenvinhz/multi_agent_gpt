@@ -44,7 +44,6 @@ progress::-webkit-progress-value { background: var(--vscode-progressBar-backgrou
 progress.warning::-webkit-progress-value { background: var(--vscode-editorWarning-foreground); }
 progress.critical::-webkit-progress-value { background: var(--vscode-errorForeground); }
 .reset, .updated, .muted { color: var(--vscode-descriptionForeground); font-size: 10px; }
-.stats { border-top: 1px solid var(--vscode-widget-border, #8883); padding-top: 9px; margin-top: 11px; display: grid; gap: 4px; }
 .stat { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; }
 .stat strong { font-variant-numeric: tabular-nums; font-weight: 600; }
 .actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 5px; }

@@ -2,7 +2,7 @@
   "name": "codex-account-deck",
   "displayName": "Codex Accounts",
   "description": "Chuyển nhanh 5 tài khoản ChatGPT cho Codex và theo dõi quota trong VS Code.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "local-tools",
   "license": "MIT",
   "engines": { "vscode": "^1.100.0" },
@@ -47,7 +47,7 @@
     "test": "npm run compile && node --test dist/test/*.test.js",
     "test:protocol": "npm run compile && node scripts/probe-codex.cjs",
     "vscode:prepublish": "npm run compile",
-    "package": "vsce package --allow-missing-repository --out codex-account-deck-0.1.1.vsix"
+    "package": "vsce package --allow-missing-repository --out codex-account-deck-0.1.2.vsix"
   },
   "dependencies": { "@iarna/toml": "^2.2.5" },
   "devDependencies": { "@types/node": "^22.0.0", "@types/vscode": "^1.100.0", "@vscode/vsce": "^3.0.0", "typescript": "^5.8.0" }

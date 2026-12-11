@@ -16,7 +16,6 @@
     node.disabled = state.busy;
     return node;
   };
-  const formatNumber = value => Number.isSafeInteger(value) && value >= 0 ? new Intl.NumberFormat('vi-VN').format(value) : 'Chưa có dữ liệu';
   const duration = minutes => {
     if (!Number.isFinite(minutes) || minutes <= 0) return 'Chu kỳ';
     if (minutes % 1440 === 0) return `${minutes / 1440} ngày`;
@@ -84,12 +83,6 @@
       node.append(group);
     }
     if (limits?.ordinaryUsageAllowed === false) node.append(element('p', 'stale', 'Máy chủ đang tạm chặn lượt sử dụng trong gói.'));
-    if (profile.tokens?.summary) {
-      const stats = element('div', 'stats');
-      stats.append(stat('Tổng token đã sử dụng', formatNumber(profile.tokens.summary.lifetimeTokens)));
-      stats.append(stat('Token / ngày cao nhất', formatNumber(profile.tokens.summary.peakDailyTokens)));
-      node.append(stats);
-    } else if (profile.usageUnavailable) node.append(element('p', 'muted', 'Máy chủ hoặc bản Codex này chưa cung cấp thống kê token.'));
     if (profile.error) node.append(element('div', 'banner error', profile.error));
     const stale = profile.error || (profile.updatedAt && Date.now() - profile.updatedAt > state.intervalSeconds * 2500);
     node.append(element('div', `updated${stale ? ' stale' : ''}`, profile.updatedAt

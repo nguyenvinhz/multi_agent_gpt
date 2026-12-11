@@ -33,7 +33,7 @@ export class CodexRpc {
   }
 
   async initialize(): Promise<void> {
-    await this.request('initialize', { clientInfo: { name: 'codex_account_deck', title: 'Codex Accounts', version: '0.1.1' }, capabilities: { experimentalApi: true } });
+    await this.request('initialize', { clientInfo: { name: 'codex_account_deck', title: 'Codex Accounts', version: '0.1.2' }, capabilities: { experimentalApi: true } });
     this.notify('initialized', {});
   }
 
